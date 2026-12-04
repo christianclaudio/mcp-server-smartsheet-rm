@@ -73,13 +73,13 @@ def _ca_run(stage: str) -> str:
 
 
 def test_both_stages_use_the_same_base_image() -> None:
-    """Both stages use python:3.12-slim@sha256:<64 hex>, the same multi-arch index digest."""
+    """Both stages use python:3.15-slim@sha256:<64 hex>, the same multi-arch index digest."""
     froms = [lines[0] for name, lines in _stages().items() if name]
     assert len(froms) == 2
     digests = []
     for line in froms:
         image = line.split()[1]
-        match = re.fullmatch(r"python:3\.12-slim-trixie@sha256:([0-9a-f]{64})", image)
+        match = re.fullmatch(r"python:3\.15-slim-trixie@sha256:([0-9a-f]{64})", image)
         assert match is not None
         digests.append(match.group(1))
     assert digests[0] == digests[1]
