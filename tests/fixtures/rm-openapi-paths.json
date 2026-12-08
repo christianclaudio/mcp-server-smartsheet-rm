@@ -1,14 +1,14 @@
 {
  "_source": {
   "url": "https://developers.smartsheet.com/_spec/api/resource_management/openapi.json",
-  "fetched": "2026-11-18",
+  "fetched": "2026-12-07",
   "note": "Only endpoint paths, methods, operation IDs, parameter names and operation servers are kept; no descriptions."
  },
  "openapi": "3.0.3",
  "info": {
   "title": "Smartsheet Resource Management API (paths, methods and parameter names only)",
   "x-source": "https://developers.smartsheet.com/_spec/api/resource_management/openapi.json",
-  "x-retrieved": "2026-11-18"
+  "x-retrieved": "2026-12-07"
  },
  "servers": [
   {
@@ -843,7 +843,13 @@
     "operationId": "getBillRate"
    },
    "put": {
-    "operationId": "putProjectBillRate"
+    "operationId": "putProjectBillRate",
+    "parameters": [
+     {
+      "name": "rebuild_assignments",
+      "in": "query"
+     }
+    ]
    }
   },
   "/projects/{project_id}/custom_field_values": {
