@@ -1718,13 +1718,28 @@ class SmartsheetRMClient:
         return r.json()
 
     async def update_project_bill_rate(
-        self, project_id: int | str, bill_rate_id: int | str, data: dict[str, Any]
+        self,
+        project_id: int | str,
+        bill_rate_id: int | str,
+        data: dict[str, Any],
+        *,
+        rebuild_assignments: bool | None = None,
     ) -> Any:
-        """PUT /projects/{project_id}/bill_rates/{bill_rate_id}."""
+        """PUT /projects/{project_id}/bill_rates/{bill_rate_id}.
+
+        Optional query ``rebuild_assignments``: if true, rebuilds all future assignments with the
+        new bill rate. Only affects assignments that have not yet started; ignores in-progress
+        and past assignments that have already started.
+        """
         r = await self._request(
             "PUT",
             f"/projects/{_path_id(project_id)}/bill_rates/{_path_id(bill_rate_id)}",
             json_data=data,
+            params={
+                "rebuild_assignments": ("true" if rebuild_assignments else "false")
+                if rebuild_assignments is not None
+                else None
+            },
         )
         return r.json()
 

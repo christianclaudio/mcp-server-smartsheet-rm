@@ -32,6 +32,10 @@ _ALLOCATION_MODE_DESCRIPTION = (
     "`hours_per_day` (`hours_per_day` is then required), or the fixed mode, which the API reference "
     "names `fixed` in its description and `fixed_hours` in its enum (`fixed_hours` is then required)."
 )
+_REBUILD_ASSIGNMENTS_DESCRIPTION = (
+    "If true, rebuilds all future assignments with the new bill rate. Only affects assignments that have "
+    "not yet started; ignores in-progress and past assignments that have already started."
+)
 _BUDGET_ITEM_TYPES = ("TimeFees", "TimeFeesDays", "Expenses")
 _REPLACE_LIST_DETAIL = "Unlisted members are removed."
 
@@ -1235,8 +1239,14 @@ async def rm_update_project_bill_rate(
     discipline_id: int | str | None = None,
     user_id: int | str | None = None,
     assignable_id: int | str | None = None,
+    rebuild_assignments: Annotated[bool | None, Field(description=_REBUILD_ASSIGNMENTS_DESCRIPTION)] = None,
 ) -> str:
-    """Update a project bill rate (PUT /projects/{project_id}/bill_rates/{bill_rate_id})."""
+    """Update a project bill rate (PUT /projects/{project_id}/bill_rates/{bill_rate_id}).
+
+    Optional ``rebuild_assignments`` (query): if true, rebuilds all future assignments with the
+    new bill rate. Only affects assignments that have not yet started; ignores in-progress and
+    past assignments that have already started.
+    """
     payload: dict[str, Any] = {}
     if rate is not None:
         payload["rate"] = rate
@@ -1255,7 +1265,9 @@ async def rm_update_project_bill_rate(
     if not payload:
         _invalid_request("No update fields provided")
     client = await get_client()
-    data = await client.update_project_bill_rate(project_id, bill_rate_id, payload)
+    data = await client.update_project_bill_rate(
+        project_id, bill_rate_id, payload, rebuild_assignments=rebuild_assignments
+    )
     return json.dumps(data, indent=2)
 
 
